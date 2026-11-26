@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medidas para teléfonos. values-sw600dp/dimens.xml las amplía en tablets. -->
+<resources>
+    <dimen name="margen_pantalla">24dp</dimen>
+    <dimen name="margen_tarjeta">20dp</dimen>
+    <dimen name="ancho_max_contenido">480dp</dimen>
+    <dimen name="logo_max">56dp</dimen>
+    <dimen name="solape_cabecera">56dp</dimen>
+    <dimen name="radio_tarjeta">24dp</dimen>
+    <dimen name="alto_boton">54dp</dimen>
+    <dimen name="icono_acceso">48dp</dimen>
+
+    <dimen name="texto_marca">20sp</dimen>
+    <dimen name="texto_saludo">26sp</dimen>
+    <dimen name="texto_subtitulo">15sp</dimen>
+    <dimen name="texto_titulo_form">18sp</dimen>
+    <dimen name="texto_normal">14sp</dimen>
+    <dimen name="texto_pequeno">12sp</dimen>
+</resources>

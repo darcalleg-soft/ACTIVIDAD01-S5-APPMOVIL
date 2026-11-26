@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta inspirada en la identidad visual de Banco Pichincha (uso académico). -->
+<resources>
+    <color name="amarillo_pichincha">#FFDD00</color>
+    <color name="amarillo_oscuro">#F2C500</color>
+    <color name="azul_pichincha">#0F265C</color>
+    <color name="azul_medio">#1F4A9C</color>
+    <color name="azul_claro">#E8EEF9</color>
+
+    <color name="fondo">#F3F5F9</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="texto">#1B2235</color>
+    <color name="texto_secundario">#5A6478</color>
+    <color name="divisor">#E1E6EF</color>
+
+    <color name="white">#FFFFFFFF</color>
+</resources>

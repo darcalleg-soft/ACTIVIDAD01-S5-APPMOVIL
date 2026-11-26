@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pantalla de inicio de sesión inspirada en la Banca Móvil de Banco Pichincha (uso académico).
+
+    Técnicas responsivas usadas:
+      * ConstraintLayout como contenedor raíz, del contenido y de la tarjeta.
+      * Guidelines en porcentaje (6% / 94%) para los márgenes laterales de la cabecera.
+      * Ancho 0dp (match constraints) + layout_constraintWidth_max para que la tarjeta
+        no se estire en tablets y quede centrada.
+      * Logo con layout_constraintWidth_percent + dimensionRatio 1:1 (escala con la pantalla).
+      * Chains horizontales (opciones, separador, registro, accesos rápidos) y una
+        chain vertical con bias 1.0 que lleva los accesos al fondo en pantallas altas.
+      * Barrier para que el botón "Ingresar" quede debajo del elemento más alto de las opciones.
+      * NestedScrollView con fillViewport: en pantallas pequeñas o con el teclado abierto
+        el contenido se desplaza en lugar de recortarse.
+      * Medidas en @dimen con valores alternativos en values-sw600dp para tablets.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".LoginActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/desplazamiento"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- ===================== CABECERA AMARILLA ===================== -->
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaInicio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.06" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaFin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.94" />
+
+            <!-- El fondo amarillo termina a mitad de la tarjeta (ver espacioSolape). -->
+            <View
+                android:id="@+id/fondoCabecera"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/fondo_cabecera"
+                app:layout_constraintBottom_toBottomOf="@id/espacioSolape"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="16dp"
+                android:contentDescription="@string/desc_logo"
+                android:src="@drawable/logo_banco"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="@dimen/logo_max"
+                app:layout_constraintWidth_percent="0.13" />
+
+            <TextView
+                android:id="@+id/textoBanco"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="sans-serif"
+                android:text="@string/marca_banco"
+                android:textColor="@color/azul_pichincha"
+                android:textSize="@dimen/texto_normal"
+                app:layout_constraintBottom_toTopOf="@id/textoPichincha"
+                app:layout_constraintStart_toEndOf="@id/logo"
+                app:layout_constraintTop_toTopOf="@id/logo"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@+id/textoPichincha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/marca_pichincha"
+                android:textColor="@color/azul_pichincha"
+                android:textSize="@dimen/texto_marca"
+                app:layout_constraintBottom_toBottomOf="@id/logo"
+                app:layout_constraintStart_toStartOf="@id/textoBanco"
+                app:layout_constraintTop_toBottomOf="@id/textoBanco" />
+
+            <ImageButton
+                android:id="@+id/botonAyuda"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_ayuda"
+                android:src="@drawable/ic_ayuda"
+                app:layout_constraintBottom_toBottomOf="@id/logo"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintTop_toTopOf="@id/logo"
+                app:tint="@color/azul_pichincha" />
+
+            <TextView
+                android:id="@+id/textoSaludo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/saludo"
+                android:textColor="@color/azul_pichincha"
+                android:textSize="@dimen/texto_saludo"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/logo" />
+
+            <TextView
+                android:id="@+id/textoSubtitulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/subtitulo"
+                android:textColor="@color/azul_pichincha"
+                android:textSize="@dimen/texto_subtitulo"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/textoSaludo" />
+
+            <!-- Marca hasta dónde baja el amarillo por detrás de la tarjeta. -->
+            <Space
+                android:id="@+id/espacioSolape"
+                android:layout_width="1dp"
+                android:layout_height="@dimen/solape_cabecera"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tarjeta" />
+
+            <!-- ===================== TARJETA DEL FORMULARIO ===================== -->
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjeta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margen_pantalla"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="@dimen/margen_pantalla"
+                app:cardBackgroundColor="@color/superficie"
+                app:cardCornerRadius="@dimen/radio_tarjeta"
+                app:cardElevation="6dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textoSubtitulo"
+                app:layout_constraintWidth_max="@dimen/ancho_max_contenido"
+                app:strokeWidth="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/formulario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margen_tarjeta">
+
+                    <TextView
+                        android:id="@+id/tituloFormulario"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/titulo_formulario"
+                        android:textColor="@color/texto"
+                        android:textSize="@dimen/texto_titulo_form"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/campoUsuario"
+                        style="@style/Login.Campo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:hint="@string/hint_usuario"
+                        app:endIconMode="clear_text"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tituloFormulario"
+                        app:startIconDrawable="@drawable/ic_usuario">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/entradaUsuario"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="username"
+                            android:imeOptions="actionNext"
+                            android:inputType="text"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/campoContrasena"
+                        style="@style/Login.Campo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/hint_contrasena"
+                        app:endIconMode="password_toggle"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/campoUsuario"
+                        app:startIconDrawable="@drawable/ic_candado">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/entradaContrasena"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="password"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPassword"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Chain horizontal: los dos textos nunca se montan en pantallas angostas. -->
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/recordarUsuario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/recordar_usuario"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="@dimen/texto_normal"
+                        app:buttonTint="@color/azul_pichincha"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toStartOf="@id/enlaceOlvide"
+                        app:layout_constraintHorizontal_chainStyle="spread_inside"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/campoContrasena" />
+
+                    <TextView
+                        android:id="@+id/enlaceOlvide"
+                        style="@style/Login.Enlace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/olvide_clave"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="@id/recordarUsuario"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/recordarUsuario"
+                        app:layout_constraintTop_toTopOf="@id/recordarUsuario" />
+
+                    <androidx.constraintlayout.widget.Barrier
+                        android:id="@+id/barreraOpciones"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:barrierDirection="bottom"
+                        app:constraint_referenced_ids="recordarUsuario,enlaceOlvide" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/botonIngresar"
+                        style="@style/Login.BotonPrincipal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/boton_ingresar"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/barreraOpciones" />
+
+                    <!-- Separador "—— o ——" hecho con una chain de tres vistas. -->
+                    <View
+                        android:id="@+id/lineaIzquierda"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:background="@color/divisor"
+                        app:layout_constraintBottom_toBottomOf="@id/textoSeparador"
+                        app:layout_constraintEnd_toStartOf="@id/textoSeparador"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/textoSeparador" />
+
+                    <TextView
+                        android:id="@+id/textoSeparador"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="@string/separador_o"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="@dimen/texto_normal"
+                        app:layout_constraintEnd_toStartOf="@id/lineaDerecha"
+                        app:layout_constraintStart_toEndOf="@id/lineaIzquierda"
+                        app:layout_constraintTop_toBottomOf="@id/botonIngresar" />
+
+                    <View
+                        android:id="@+id/lineaDerecha"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:background="@color/divisor"
+                        app:layout_constraintBottom_toBottomOf="@id/textoSeparador"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/textoSeparador"
+                        app:layout_constraintTop_toTopOf="@id/textoSeparador" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/botonHuella"
+                        style="@style/Login.BotonSecundario"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/boton_huella"
+                        app:icon="@drawable/ic_huella"
+                        app:iconGravity="textStart"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textoSeparador" />
+
+                    <!-- "¿Aún no tienes usuario? Regístrate" centrado con chain packed. -->
+                    <TextView
+                        android:id="@+id/textoSinUsuario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sin_usuario"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="@dimen/texto_normal"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="@id/enlaceRegistro"
+                        app:layout_constraintEnd_toStartOf="@id/enlaceRegistro"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/enlaceRegistro" />
+
+                    <TextView
+                        android:id="@+id/enlaceRegistro"
+                        style="@style/Login.Enlace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/registrate"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/textoSinUsuario"
+                        app:layout_constraintTop_toBottomOf="@id/botonHuella" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===================== ACCESOS RÁPIDOS ===================== -->
+            <!-- Las etiquetas forman una chain horizontal de 4 columnas iguales alineada a la
+                 tarjeta; cada icono se centra sobre su etiqueta. Verticalmente, icono → etiqueta →
+                 versión es una chain packed con bias 1.0: en pantallas altas baja al fondo y en
+                 pantallas pequeñas queda justo debajo de la tarjeta. -->
+
+            <ImageView
+                android:id="@+id/iconoUbicanos"
+                android:layout_width="@dimen/icono_acceso"
+                android:layout_height="@dimen/icono_acceso"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/fondo_icono_acceso"
+                android:contentDescription="@string/acceso_ubicanos"
+                android:padding="12dp"
+                android:src="@drawable/ic_ubicacion"
+                app:layout_constraintBottom_toTopOf="@id/textoUbicanos"
+                app:layout_constraintEnd_toEndOf="@id/textoUbicanos"
+                app:layout_constraintStart_toStartOf="@id/textoUbicanos"
+                app:layout_constraintTop_toBottomOf="@id/tarjeta"
+                app:layout_constraintVertical_bias="1.0"
+                app:layout_constraintVertical_chainStyle="packed"
+                app:tint="@color/azul_pichincha" />
+
+            <ImageView
+                android:id="@+id/iconoContactanos"
+                android:layout_width="@dimen/icono_acceso"
+                android:layout_height="@dimen/icono_acceso"
+                android:background="@drawable/fondo_icono_acceso"
+                android:contentDescription="@string/acceso_contactanos"
+                android:padding="12dp"
+                android:src="@drawable/ic_telefono"
+                app:layout_constraintEnd_toEndOf="@id/textoContactanos"
+                app:layout_constraintStart_toStartOf="@id/textoContactanos"
+                app:layout_constraintTop_toTopOf="@id/iconoUbicanos"
+                app:tint="@color/azul_pichincha" />
+
+            <ImageView
+                android:id="@+id/iconoSeguridad"
+                android:layout_width="@dimen/icono_acceso"
+                android:layout_height="@dimen/icono_acceso"
+                android:background="@drawable/fondo_icono_acceso"
+                android:contentDescription="@string/acceso_seguridad"
+                android:padding="12dp"
+                android:src="@drawable/ic_escudo"
+                app:layout_constraintEnd_toEndOf="@id/textoSeguridad"
+                app:layout_constraintStart_toStartOf="@id/textoSeguridad"
+                app:layout_constraintTop_toTopOf="@id/iconoUbicanos"
+                app:tint="@color/azul_pichincha" />
+
+            <ImageView
+                android:id="@+id/iconoServicios"
+                android:layout_width="@dimen/icono_acceso"
+                android:layout_height="@dimen/icono_acceso"
+                android:background="@drawable/fondo_icono_acceso"
+                android:contentDescription="@string/acceso_servicios"
+                android:padding="12dp"
+                android:src="@drawable/ic_servicios"
+                app:layout_constraintEnd_toEndOf="@id/textoServicios"
+                app:layout_constraintStart_toStartOf="@id/textoServicios"
+                app:layout_constraintTop_toTopOf="@id/iconoUbicanos"
+                app:tint="@color/azul_pichincha" />
+
+            <TextView
+                android:id="@+id/textoUbicanos"
+                style="@style/Login.AccesoRapido"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:importantForAccessibility="no"
+                android:text="@string/acceso_ubicanos"
+                app:layout_constraintBottom_toTopOf="@id/textoVersion"
+                app:layout_constraintEnd_toStartOf="@id/textoContactanos"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="@id/tarjeta"
+                app:layout_constraintTop_toBottomOf="@id/iconoUbicanos" />
+
+            <TextView
+                android:id="@+id/textoContactanos"
+                style="@style/Login.AccesoRapido"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/acceso_contactanos"
+                app:layout_constraintEnd_toStartOf="@id/textoSeguridad"
+                app:layout_constraintStart_toEndOf="@id/textoUbicanos"
+                app:layout_constraintTop_toTopOf="@id/textoUbicanos" />
+
+            <TextView
+                android:id="@+id/textoSeguridad"
+                style="@style/Login.AccesoRapido"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/acceso_seguridad"
+                app:layout_constraintEnd_toStartOf="@id/textoServicios"
+                app:layout_constraintStart_toEndOf="@id/textoContactanos"
+                app:layout_constraintTop_toTopOf="@id/textoUbicanos" />
+
+            <TextView
+                android:id="@+id/textoServicios"
+                style="@style/Login.AccesoRapido"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/acceso_servicios"
+                app:layout_constraintEnd_toEndOf="@id/tarjeta"
+                app:layout_constraintStart_toEndOf="@id/textoSeguridad"
+                app:layout_constraintTop_toTopOf="@id/textoUbicanos" />
+
+            <TextView
+                android:id="@+id/textoVersion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center"
+                android:text="@string/version"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_pequeno"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/tarjeta"
+                app:layout_constraintStart_toStartOf="@id/tarjeta"
+                app:layout_constraintTop_toBottomOf="@id/textoUbicanos" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

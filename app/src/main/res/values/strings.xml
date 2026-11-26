@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Pichincha Login</string>
+
+    <!-- Cabecera -->
+    <string name="marca_banco">Banco</string>
+    <string name="marca_pichincha">Pichincha</string>
+    <string name="desc_logo">Logotipo del banco</string>
+    <string name="desc_ayuda">Ayuda</string>
+    <string name="saludo">¡Hola! Qué gusto verte</string>
+    <string name="subtitulo">Ingresa a tu Banca Móvil de forma segura</string>
+
+    <!-- Formulario -->
+    <string name="titulo_formulario">Inicia sesión</string>
+    <string name="hint_usuario">Usuario</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="recordar_usuario">Recordar usuario</string>
+    <string name="olvide_clave">¿Olvidaste tu clave?</string>
+    <string name="boton_ingresar">Ingresar</string>
+    <string name="separador_o">o</string>
+    <string name="boton_huella">Ingresar con huella</string>
+    <string name="sin_usuario">¿Aún no tienes usuario?</string>
+    <string name="registrate">Regístrate</string>
+
+    <!-- Accesos rápidos -->
+    <string name="acceso_ubicanos">Ubícanos</string>
+    <string name="acceso_contactanos">Contáctanos</string>
+    <string name="acceso_seguridad">Seguridad</string>
+    <string name="acceso_servicios">Servicios</string>
+
+    <string name="version">Versión 1.0 · Diseño con fines académicos</string>
+
+    <!-- Mensajes -->
+    <string name="error_requerido">Este campo es obligatorio</string>
+    <string name="error_contrasena_corta">Mínimo 6 caracteres</string>
+    <string name="mensaje_demo">Diseño académico: no hay autenticación real</string>
+    <string name="mensaje_opcion">Opción de demostración: %1$s</string>
+</resources>

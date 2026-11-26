@@ -108,7 +108,10 @@ en el editor visual (**Design / Split**) de Android Studio. Textos, colores y me
 
 ### Otros tamaños de pantalla
 
-| Teléfono pequeño | Tablet |
+Pantalla de inicio en un teléfono pequeño (Small Phone) y en una tablet en horizontal
+(Medium Tablet): el contenido se desplaza sin recortes y en tablet se centra con ancho máximo.
+
+| Teléfono pequeño | Tablet (horizontal) |
 |---|---|
 | ![Teléfono pequeño](capturas/05_telefono_pequeno.png) | ![Tablet](capturas/06_tablet.png) |
 

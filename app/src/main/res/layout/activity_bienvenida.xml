@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pantalla 1 · Bienvenida: el cliente elige cómo ingresar (contraseña o huella).
+    Referencia: Banca Móvil de Banco del Pacífico (uso académico).
+
+    Técnicas responsivas:
+      * Guidelines verticales en porcentaje (5% / 95%) para los márgenes laterales.
+      * Guideline horizontal en porcentaje (10%) para ubicar el avatar según el alto.
+      * Avatar con layout_constraintWidth_percent + dimensionRatio 1:1 y ancho máximo.
+      * Tarjetas en chain horizontal con ancho 0dp: se reparten el ancho por igual.
+      * layout_constraintWidth_max para no estirarse en tablets.
+      * NestedScrollView + fillViewport para pantallas pequeñas u horizontales.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".BienvenidaActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/desplazamiento"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaInicio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.05" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaFin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.95" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaSuperior"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.10" />
+
+            <ImageView
+                android:id="@+id/avatar"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/desc_avatar"
+                android:src="@drawable/ic_cuenta"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toTopOf="@id/guiaSuperior"
+                app:layout_constraintWidth_max="@dimen/avatar_max"
+                app:layout_constraintWidth_percent="0.18"
+                app:tint="@color/azul_pacifico" />
+
+            <TextView
+                android:id="@+id/textoSaludo"
+                style="@style/Pacifico.Titulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/saludo_cliente"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/avatar" />
+
+            <TextView
+                android:id="@+id/textoSubtitulo"
+                style="@style/Pacifico.Subtitulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/bienvenida_subtitulo"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/textoSaludo" />
+
+            <!-- ===== Opciones de ingreso: chain horizontal de dos tarjetas ===== -->
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaContrasena"
+                style="@style/Pacifico.TarjetaOpcion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="48dp"
+                android:layout_marginEnd="@dimen/separacion_tarjetas"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintEnd_toStartOf="@id/tarjetaHuella"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/textoSubtitulo"
+                app:layout_constraintWidth_max="@dimen/ancho_max_tarjeta">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="12dp"
+                    android:paddingTop="28dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="28dp">
+
+                    <ImageView
+                        android:id="@+id/iconoContrasena"
+                        android:layout_width="@dimen/icono_tarjeta"
+                        android:layout_height="@dimen/icono_tarjeta"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_candado"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/azul_pacifico" />
+
+                    <TextView
+                        android:id="@+id/textoContrasena"
+                        style="@style/Pacifico.TextoTarjeta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lines="2"
+                        android:text="@string/ingresar_contrasena"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/iconoContrasena" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaHuella"
+                style="@style/Pacifico.TarjetaOpcion"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintBottom_toBottomOf="@id/tarjetaContrasena"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toEndOf="@id/tarjetaContrasena"
+                app:layout_constraintTop_toTopOf="@id/tarjetaContrasena"
+                app:layout_constraintWidth_max="@dimen/ancho_max_tarjeta">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingStart="12dp"
+                    android:paddingTop="28dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="28dp">
+
+                    <ImageView
+                        android:id="@+id/iconoHuella"
+                        android:layout_width="@dimen/icono_tarjeta"
+                        android:layout_height="@dimen/icono_tarjeta"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_huella"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/azul_pacifico" />
+
+                    <TextView
+                        android:id="@+id/textoHuella"
+                        style="@style/Pacifico.TextoTarjeta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lines="2"
+                        android:text="@string/ingresar_huella"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/iconoHuella" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/enlaceNoSoy"
+                style="@style/Pacifico.Enlace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="56dp"
+                android:text="@string/no_soy_cliente"
+                android:textSize="@dimen/texto_seccion"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/tarjetaContrasena" />
+
+            <!-- Accesos grises reutilizados (res/layout/bloque_accesos.xml). -->
+            <include
+                android:id="@+id/accesos"
+                layout="@layout/bloque_accesos"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="48dp"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/enlaceNoSoy"
+                app:layout_constraintWidth_max="@dimen/ancho_max_contenido" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

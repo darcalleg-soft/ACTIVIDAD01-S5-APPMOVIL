@@ -1,37 +1,69 @@
 <resources>
-    <string name="app_name">Pichincha Login</string>
+    <string name="app_name">Banca Pacífico</string>
 
-    <!-- Cabecera -->
-    <string name="marca_banco">Banco</string>
-    <string name="marca_pichincha">Pichincha</string>
-    <string name="desc_logo">Logotipo del banco</string>
-    <string name="desc_ayuda">Ayuda</string>
-    <string name="saludo">¡Hola! Qué gusto verte</string>
-    <string name="subtitulo">Ingresa a tu Banca Móvil de forma segura</string>
+    <!-- Comunes -->
+    <string name="desc_atras">Regresar</string>
+    <string name="desc_avatar">Foto de perfil</string>
+    <string name="saludo_cliente">Hola Darwin</string>
+    <string name="no_soy_cliente">No soy Darwin</string>
+    <string name="solicitar_productos">Solicitar\nproductos</string>
+    <string name="pacificid">PacificID</string>
+    <string name="token_virtual">Token Virtual</string>
 
-    <!-- Formulario -->
-    <string name="titulo_formulario">Inicia sesión</string>
-    <string name="hint_usuario">Usuario</string>
+    <!-- 1. Bienvenida -->
+    <string name="bienvenida_subtitulo">Bienvenido nuevamente a tu Banca Móvil</string>
+    <string name="ingresar_contrasena">Ingresar con contraseña</string>
+    <string name="ingresar_huella">Ingresar\ncon huella</string>
+
+    <!-- 2. Login -->
+    <string name="login_subtitulo">Ingresa tu contraseña para continuar</string>
     <string name="hint_contrasena">Contraseña</string>
-    <string name="recordar_usuario">Recordar usuario</string>
-    <string name="olvide_clave">¿Olvidaste tu clave?</string>
-    <string name="boton_ingresar">Ingresar</string>
-    <string name="separador_o">o</string>
-    <string name="boton_huella">Ingresar con huella</string>
-    <string name="sin_usuario">¿Aún no tienes usuario?</string>
-    <string name="registrate">Regístrate</string>
+    <string name="olvide_contrasena">¿Olvidaste tu contraseña?</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
 
-    <!-- Accesos rápidos -->
-    <string name="acceso_ubicanos">Ubícanos</string>
-    <string name="acceso_contactanos">Contáctanos</string>
-    <string name="acceso_seguridad">Seguridad</string>
-    <string name="acceso_servicios">Servicios</string>
+    <!-- 3. Cambiar contraseña -->
+    <string name="cambia_contrasena">Cambia tu contraseña</string>
+    <string name="hint_cedula">Cédula de identidad o pasaporte</string>
+    <string name="continuar">Continuar</string>
 
-    <string name="version">Versión 1.0 · Diseño con fines académicos</string>
+    <!-- 4. Inicio (datos ficticios) -->
+    <string name="fecha_hoy">JUEVES, 26 DE NOVIEMBRE</string>
+    <string name="buenas_tardes">Buenas tardes</string>
+    <string name="desc_qr">Pagar con código QR</string>
+    <string name="cuenta_ahorros">Cuenta de Ahorros</string>
+    <string name="numero_cuenta">Nro. ••••••4821</string>
+    <string name="saldo_disponible">Saldo disponible</string>
+    <string name="saldo_valor">$1.250,75</string>
+    <string name="saldo_total">Saldo total: $1.300,00</string>
+    <string name="ultimos_movimientos">Últimos movimientos</string>
+    <string name="ver_todos">Ver todos</string>
+    <string name="mov1_descripcion">Transferencia a Ana Torres - Pago almuerzo</string>
+    <string name="mov1_fecha">Ayer a las 20:59</string>
+    <string name="mov1_valor">- $10.00</string>
+    <string name="mov2_descripcion">Pago de servicios básicos</string>
+    <string name="mov2_fecha">24 nov. a las 08:15</string>
+    <string name="mov2_valor">- $25.40</string>
+    <string name="mov3_descripcion">Comisión transferencia interbancaria</string>
+    <string name="mov3_fecha">24 nov. a las 00:17</string>
+    <string name="mov3_valor">- $0.15</string>
+    <string name="enviar_favoritos">Enviar dinero a mis favoritos</string>
+    <string name="fav1_nombre">Ana Torres</string>
+    <string name="fav1_cuenta">Ahorros ••3310</string>
+    <string name="fav2_nombre">Luis Mena</string>
+    <string name="fav2_cuenta">Corriente ••7702</string>
+    <string name="fav3_nombre">Carla Ruiz</string>
+    <string name="fav3_cuenta">Ahorros ••1459</string>
+
+    <!-- Menú inferior -->
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_enviar">Enviar</string>
+    <string name="menu_pagar">Pagar</string>
+    <string name="menu_solicitar">Solicitar</string>
+    <string name="menu_perfil">Perfil</string>
 
     <!-- Mensajes -->
     <string name="error_requerido">Este campo es obligatorio</string>
-    <string name="error_contrasena_corta">Mínimo 6 caracteres</string>
-    <string name="mensaje_demo">Diseño académico: no hay autenticación real</string>
+    <string name="error_cedula">Ingresa entre 10 y 13 caracteres</string>
     <string name="mensaje_opcion">Opción de demostración: %1$s</string>
+    <string name="mensaje_recuperar">Demostración: se enviaría un código a tu correo</string>
 </resources>

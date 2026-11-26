@@ -1,4 +1,4 @@
-# Diseño responsivo del inicio de sesión – Banca Móvil (referencia: Banco Pichincha)
+# Diseño responsivo del inicio de sesión – Banca Móvil (referencia: Banco del Pacífico)
 
 Actividad 01 · Semana 5 · Aplicaciones Móviles
 
@@ -9,26 +9,26 @@ reconocida del Ecuador, usando **archivos XML** y **ConstraintLayout** para logr
 **responsiva** que se vea correctamente en teléfonos pequeños, teléfonos grandes y tablets.
 
 > Proyecto con fines exclusivamente académicos. No existe autenticación real ni conexión con los
-> servidores del banco. El emblema es un dibujo vectorial propio, no el logotipo oficial.
+> servidores del banco. Saldos, movimientos y favoritos son datos ficticios.
 
 ## Aplicación seleccionada
 
-**Banca Móvil de Banco Pichincha.** Análisis de su pantalla de autenticación:
+**Banca Móvil de Banco del Pacífico.** Se analizó el flujo de autenticación de la app y se
+reprodujeron cuatro pantallas:
 
-| Elemento de la app original | Implementación en este proyecto |
-|---|---|
-| Cabecera amarilla con la marca | `View` con degradado amarillo y bordes inferiores redondeados + `ImageView` (emblema) + 2 `TextView` |
-| Saludo de bienvenida | `TextView` "¡Hola! Qué gusto verte" y subtítulo |
-| Campo de usuario | `TextInputLayout` (Material) con icono y botón para borrar |
-| Campo de contraseña | `TextInputLayout` con icono de candado y botón mostrar/ocultar |
-| Recordar usuario / recuperar clave | `MaterialCheckBox` + `TextView` como enlace |
-| Botón de acceso | `MaterialButton` amarillo "Ingresar" |
-| Acceso biométrico | `MaterialButton` con contorno e icono de huella |
-| Registro de nuevos usuarios | Texto + enlace "Regístrate" |
-| Accesos rápidos inferiores | 4 `ImageView` circulares + `TextView` (Ubícanos, Contáctanos, Seguridad, Servicios) |
+| # | Pantalla | Layout | Elementos de la app original |
+|---|---|---|---|
+| 1 | Bienvenida | `activity_bienvenida.xml` | Avatar, saludo "Hola …", tarjetas *Ingresar con contraseña* / *Ingresar con huella*, enlace *No soy …*, accesos *Solicitar productos* y *PacificID – Token Virtual* |
+| 2 | Inicio de sesión | `activity_login.xml` | Botón regresar, avatar, saludo, campo **Contraseña** con mostrar/ocultar, *¿Olvidaste tu contraseña?*, botón **Iniciar sesión**, *No soy …*, accesos inferiores |
+| 3 | Cambia tu contraseña | `activity_recuperar.xml` | Botón regresar, candado, título, campo **Cédula de identidad o pasaporte**, botón **Continuar** al pie |
+| 4 | Inicio de la banca | `activity_inicio.xml` | Cabecera azul con fecha, saludo y QR; tarjeta de cuenta con saldo; últimos movimientos; favoritos; menú inferior (Inicio, Enviar, Pagar, Solicitar, Perfil) |
 
-**Colores:** amarillo `#FFDD00`, azul oscuro `#0F265C`, azul medio `#1F4A9C`, fondo `#F3F5F9`.
-**Tipografía:** familia del sistema (Roboto) en pesos `sans-serif`, `sans-serif-medium` y `sans-serif-black`.
+Flujo: **Bienvenida → (contraseña) → Login → (¿Olvidaste…?) → Cambia tu contraseña**;
+**Login** o **huella** → **Inicio**.
+
+**Colores:** azul `#2660B4`, azul suave `#8FB0DC`, fondo `#FDFDFD`, gris de tarjetas `#F4F5F8`,
+rojo de débitos `#C0392B`.
+**Tipografía:** familia del sistema (Roboto) en estilos regular y negrita.
 
 ## Tecnologías
 
@@ -36,52 +36,85 @@ reconocida del Ecuador, usando **archivos XML** y **ConstraintLayout** para logr
 - `minSdk 34`, `targetSdk 37`
 - AndroidX ConstraintLayout 2.2 · Material Components 1.14 (Material 3)
 
+## Componentes de interfaz utilizados
+
+| Componente | Uso |
+|---|---|
+| `ConstraintLayout` | Contenedor de todas las pantallas, tarjetas y bloques |
+| `NestedScrollView` | Desplazamiento en pantallas pequeñas o con el teclado abierto |
+| `Guideline`, `Barrier`, `Space` | Márgenes proporcionales, alineación dinámica y anclas |
+| `ImageView`, `ImageButton` | Avatar, iconos, botón regresar, código QR |
+| `TextView` | Títulos, subtítulos, enlaces, saldos y movimientos |
+| `TextInputLayout` + `TextInputEditText` (Material) | Campos de contraseña y cédula con validación |
+| `MaterialButton` | *Iniciar sesión* y *Continuar* |
+| `MaterialCardView` | Tarjetas de opciones, accesos, cuenta, movimientos y favoritos |
+| `HorizontalScrollView` | Lista horizontal de favoritos |
+| `BottomNavigationView` + `res/menu` | Menú inferior de la pantalla de inicio |
+| `<include>` | Bloque de accesos reutilizado (`bloque_accesos.xml`) |
+| Vector drawables | Todos los iconos (`res/drawable`) |
+
 ## Estructura principal
 
 ```
 app/src/main/
-├── java/com/actividad01s5appmovil/LoginActivity.java   # barras del sistema + validación local
+├── java/com/actividad01s5appmovil/
+│   ├── BienvenidaActivity.java     # pantalla 1 (inicio de la app)
+│   ├── LoginActivity.java          # pantalla 2
+│   ├── RecuperarActivity.java      # pantalla 3
+│   ├── InicioActivity.java         # pantalla 4
+│   └── Pantalla.java               # barras del sistema, validación y avisos
 └── res/
-    ├── layout/activity_login.xml        # ← diseño completo de la pantalla
-    ├── values/colors.xml                # paleta
-    ├── values/dimens.xml                # medidas para teléfonos
-    ├── values-sw600dp/dimens.xml        # medidas para tablets (≥ 600dp)
-    ├── values/strings.xml               # todos los textos
-    ├── values/themes.xml                # tema Material 3 y estilos reutilizables
-    └── drawable/                        # iconos vectoriales y fondos
+    ├── layout/                     # activity_*.xml + bloque_accesos.xml
+    ├── menu/menu_inferior.xml
+    ├── values/                     # colors, dimens, strings, themes
+    ├── values-sw600dp/dimens.xml   # medidas para tablets (≥ 600dp)
+    ├── color/selector_menu.xml
+    └── drawable/                   # iconos vectoriales
 ```
 
 ## Diseño responsivo con ConstraintLayout
 
 | Técnica | Dónde se usa | Para qué |
 |---|---|---|
-| `ConstraintLayout` anidado | raíz, contenido y tarjeta | Posicionar todo por restricciones, sin coordenadas absolutas |
-| `Guideline` con `layout_constraintGuide_percent` (0.06 / 0.94) | cabecera | Márgenes laterales proporcionales al ancho de la pantalla |
-| `layout_width="0dp"` (match constraints) | campos, botones, tarjeta | Los controles ocupan el ancho disponible entre sus restricciones |
-| `layout_constraintWidth_max` | tarjeta y logo | Evita que el formulario se estire en tablets; queda centrado |
-| `layout_constraintWidth_percent` + `layout_constraintDimensionRatio="1:1"` | logo | El logo escala con la pantalla y se mantiene cuadrado |
-| Chains horizontales (`spread`, `spread_inside`, `packed`) | opciones, separador "o", registro, accesos rápidos | Repartir el espacio en columnas iguales o centrar grupos |
-| Chain vertical `packed` con `layout_constraintVertical_bias="1.0"` | accesos rápidos + versión | Se van al fondo en pantallas altas y quedan bajo la tarjeta en pantallas pequeñas |
-| `Barrier` | debajo de "Recordar usuario" / "¿Olvidaste tu clave?" | El botón siempre queda debajo del elemento más alto, aunque el texto ocupe 2 líneas |
-| `layout_constrainedWidth="true"` | textos de las chains | El texto hace salto de línea en lugar de salirse o montarse |
-| `Space` como ancla | `espacioSolape` | El fondo amarillo termina a mitad de la tarjeta en cualquier tamaño |
-| `NestedScrollView` + `fillViewport` | contenedor principal | En pantallas pequeñas o con teclado abierto se desplaza en vez de recortarse |
-| Recursos `@dimen` + `values-sw600dp` | márgenes, textos, botones | Tamaños mayores automáticamente en tablets |
-| Unidades `dp` / `sp` | todo el layout | Independencia de la densidad y respeto al tamaño de letra del usuario |
-| Edge-to-edge con `WindowInsets` | `LoginActivity.java` | El amarillo se extiende bajo la barra de estado sin tapar contenido |
+| `ConstraintLayout` anidado | todas las pantallas y tarjetas | Posicionar por restricciones, sin coordenadas absolutas |
+| `Guideline` vertical con `layout_constraintGuide_percent` (5%/95%, 4%/96%) | todas las pantallas | Márgenes laterales proporcionales al ancho |
+| `Guideline` horizontal en porcentaje (10%) | bienvenida | Ubicar el avatar según el alto de la pantalla |
+| `layout_width="0dp"` (match constraints) | campos, botones, tarjetas | Ocupar el ancho disponible entre restricciones |
+| `layout_constraintWidth_max` | campos, botones, tarjetas | En tablets el contenido no se estira y queda centrado |
+| `layout_constraintWidth_percent` + `layout_constraintDimensionRatio="1:1"` | avatar, candado | El icono escala con la pantalla y sigue cuadrado |
+| Chains horizontales (`packed`, `spread`, `spread_inside`) | tarjetas de ingreso, accesos, "Últimos movimientos / Ver todos", favoritos | Repartir el ancho en partes iguales o separar a los extremos |
+| Alto `0dp` atado a la tarjeta vecina | tarjetas de ingreso y accesos | Ambas tarjetas tienen siempre la misma altura |
+| `layout_constraintVertical_bias="1.0"` | botón *Continuar* | Al fondo en pantallas altas; bajo el campo en pantallas pequeñas o con teclado |
+| `Barrier` | tarjeta de cuenta | El saldo empieza debajo del elemento más bajo (texto o icono) |
+| `Space` como ancla | inicio | El fondo azul termina 40dp debajo de la tarjeta en cualquier pantalla |
+| `layout_constraintBaseline_toBaselineOf` | movimientos | Descripción y valor alineados por la línea base del texto |
+| `ellipsize` + ancho `0dp` | descripciones de movimientos | Textos largos se cortan con "…" sin empujar el valor |
+| `NestedScrollView` + `fillViewport` | todas las pantallas | Sin recortes en pantallas pequeñas u orientación horizontal |
+| `@dimen` + `values-sw600dp` | márgenes, textos, botones, iconos | Tamaños mayores automáticamente en tablets |
+| Unidades `dp` / `sp` | todos los layouts | Independencia de densidad y respeto al tamaño de letra del usuario |
+| Edge-to-edge con `WindowInsets` | `Pantalla.java` | Contenido fuera de las barras del sistema y del teclado |
 
-El layout no tiene vistas personalizadas ni código que modifique el diseño, así que se puede
-editar directamente en el editor visual (**Design / Split**) de Android Studio.
+Los layouts no usan vistas personalizadas ni código que cambie el diseño: todo se puede editar
+en el editor visual (**Design / Split**) de Android Studio. Textos, colores y medidas están en
+`strings.xml`, `colors.xml` y `dimens.xml`.
 
 ## Capturas de pantalla
 
-| Teléfono mediano | Teléfono pequeño | Tablet |
-|---|---|---|
-| ![Teléfono mediano](capturas/01_telefono_mediano.png) | ![Teléfono pequeño](capturas/02_telefono_pequeno.png) | ![Tablet](capturas/03_tablet.png) |
+### Teléfono
 
-| Validación de campos | Vista Design de Android Studio |
+| Bienvenida | Inicio de sesión | Cambia tu contraseña | Inicio |
+|---|---|---|---|
+| ![Bienvenida](capturas/01_bienvenida.png) | ![Login](capturas/02_login.png) | ![Recuperar](capturas/03_recuperar.png) | ![Inicio](capturas/04_inicio.png) |
+
+### Otros tamaños de pantalla
+
+| Teléfono pequeño | Tablet |
 |---|---|
-| ![Validación](capturas/04_validacion.png) | ![Editor](capturas/05_editor_android_studio.png) |
+| ![Teléfono pequeño](capturas/05_telefono_pequeno.png) | ![Tablet](capturas/06_tablet.png) |
+
+### Editor de Android Studio
+
+![Vista Design](capturas/07_editor_android_studio.png)
 
 ## Cómo ejecutarlo
 

@@ -1,66 +1,121 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
 
-    <style name="Base.Theme.PichinchaLogin" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/azul_pichincha</item>
+    <style name="Base.Theme.BancaPacifico" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/azul_pacifico</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/amarillo_pichincha</item>
-        <item name="colorOnSecondary">@color/azul_pichincha</item>
+        <item name="colorPrimaryContainer">@color/azul_suave</item>
         <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:textColorPrimary">@color/texto</item>
+        <!-- Superficies neutras: evita el tinte rosado por defecto de Material 3 -->
+        <item name="colorSurface">@color/fondo</item>
+        <item name="colorSurfaceContainerHighest">@color/fondo</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
     </style>
 
-    <style name="Theme.PichinchaLogin" parent="Base.Theme.PichinchaLogin" />
+    <style name="Theme.BancaPacifico" parent="Base.Theme.BancaPacifico" />
 
-    <!-- Estilos reutilizados por activity_login.xml -->
-    <style name="Login.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeColor">@color/azul_pichincha</item>
-        <item name="boxCornerRadiusTopStart">12dp</item>
-        <item name="boxCornerRadiusTopEnd">12dp</item>
-        <item name="boxCornerRadiusBottomStart">12dp</item>
-        <item name="boxCornerRadiusBottomEnd">12dp</item>
-        <item name="hintTextColor">@color/azul_pichincha</item>
-        <item name="startIconTint">@color/azul_medio</item>
-    </style>
+    <!-- ========== Estilos reutilizados por los layouts ========== -->
 
-    <style name="Login.BotonPrincipal" parent="Widget.Material3.Button">
-        <item name="android:minHeight">@dimen/alto_boton</item>
-        <item name="android:textSize">16sp</item>
+    <style name="Pacifico.Titulo" parent="">
+        <item name="android:textSize">@dimen/texto_titulo</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:fontFamily">sans-serif</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/azul_pichincha</item>
-        <item name="backgroundTint">@color/amarillo_pichincha</item>
-        <item name="cornerRadius">28dp</item>
+        <item name="android:gravity">center</item>
     </style>
 
-    <style name="Login.BotonSecundario" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:minHeight">@dimen/alto_boton</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/azul_pichincha</item>
-        <item name="strokeColor">@color/azul_pichincha</item>
-        <item name="iconTint">@color/azul_pichincha</item>
-        <item name="cornerRadius">28dp</item>
+    <style name="Pacifico.Subtitulo" parent="">
+        <item name="android:textSize">@dimen/texto_subtitulo</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:gravity">center</item>
     </style>
 
-    <style name="Login.Enlace" parent="">
-        <item name="android:textSize">@dimen/texto_normal</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/azul_medio</item>
+    <style name="Pacifico.Enlace" parent="">
+        <item name="android:textSize">@dimen/texto_tarjeta</item>
+        <item name="android:textColor">@color/azul_enlace</item>
+        <item name="android:gravity">center</item>
         <item name="android:minHeight">48dp</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
         <item name="android:background">?attr/selectableItemBackground</item>
     </style>
 
-    <!-- Icono + texto de los accesos rápidos inferiores -->
-    <style name="Login.AccesoRapido" parent="">
-        <item name="android:textSize">@dimen/texto_pequeno</item>
-        <item name="android:textColor">@color/azul_pichincha</item>
+    <style name="Pacifico.BotonAtras" parent="">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:src">@drawable/ic_atras</item>
+        <item name="tint">@color/azul_pacifico</item>
+    </style>
+
+    <!-- Campo con solo línea inferior, como en la app original -->
+    <style name="Pacifico.Campo" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <item name="boxStrokeColor">@color/azul_pacifico</item>
+        <item name="hintTextColor">@color/azul_pacifico</item>
+        <item name="android:textColorHint">@color/texto_secundario</item>
+        <item name="boxCollapsedPaddingTop">8dp</item>
+        <item name="boxCornerRadiusTopStart">0dp</item>
+        <item name="boxCornerRadiusTopEnd">0dp</item>
+    </style>
+
+    <style name="Pacifico.BotonPrincipal" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/alto_boton</item>
+        <item name="android:textSize">@dimen/texto_boton</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="backgroundTint">@color/azul_pacifico</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+
+    <!-- Tarjeta blanca con sombra (opciones de ingreso) -->
+    <style name="Pacifico.TarjetaOpcion" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/superficie</item>
+        <item name="cardCornerRadius">10dp</item>
+        <item name="cardElevation">4dp</item>
+    </style>
+
+    <!-- Tarjeta gris plana (accesos inferiores) -->
+    <style name="Pacifico.TarjetaGris" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/tarjeta_gris</item>
+        <item name="cardCornerRadius">10dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Texto centrado debajo del icono dentro de las tarjetas -->
+    <style name="Pacifico.TextoTarjeta" parent="">
+        <item name="android:textSize">@dimen/texto_tarjeta</item>
+        <item name="android:textColor">@color/azul_enlace</item>
         <item name="android:gravity">center</item>
-        <item name="android:drawablePadding">6dp</item>
-        <item name="android:padding">4dp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="Pacifico.Seccion" parent="">
+        <item name="android:textSize">@dimen/texto_seccion</item>
+        <item name="android:textColor">@color/texto</item>
+    </style>
+
+    <style name="Pacifico.MovDescripcion" parent="">
+        <item name="android:textSize">@dimen/texto_normal</item>
+        <item name="android:textColor">@color/texto</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+
+    <style name="Pacifico.MovFecha" parent="">
+        <item name="android:textSize">@dimen/texto_pequeno</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+    </style>
+
+    <style name="Pacifico.MovValor" parent="">
+        <item name="android:textSize">@dimen/texto_normal</item>
+        <item name="android:textColor">@color/rojo_debito</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Menú inferior sin la "píldora" de color detrás del icono activo -->
+    <style name="Pacifico.IndicadorMenu" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
     </style>
 </resources>

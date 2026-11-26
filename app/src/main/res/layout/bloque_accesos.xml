@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bloque reutilizable con los dos accesos grises inferiores ("Solicitar productos" y
+    "PacificID"). Se incluye con <include> en activity_bienvenida.xml y activity_login.xml.
+    Las dos tarjetas forman una chain horizontal con ancho 0dp: siempre miden lo mismo.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:showIn="@layout/activity_bienvenida">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tarjetaProductos"
+        style="@style/Pacifico.TarjetaGris"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/separacion_tarjetas"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/solicitar_productos"
+        app:layout_constraintEnd_toStartOf="@id/tarjetaPacificId"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <ImageView
+                android:id="@+id/iconoProductos"
+                android:layout_width="@dimen/icono_tarjeta"
+                android:layout_height="@dimen/icono_tarjeta"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_productos"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/azul_pacifico" />
+
+            <TextView
+                android:id="@+id/textoProductos"
+                style="@style/Pacifico.TextoTarjeta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/solicitar_productos"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/iconoProductos" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Alto 0dp atado a la otra tarjeta: ambas quedan con la misma altura. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tarjetaPacificId"
+        style="@style/Pacifico.TarjetaGris"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/pacificid"
+        app:layout_constraintBottom_toBottomOf="@id/tarjetaProductos"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tarjetaProductos"
+        app:layout_constraintTop_toTopOf="@id/tarjetaProductos">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <ImageView
+                android:id="@+id/iconoPacificId"
+                android:layout_width="@dimen/icono_tarjeta"
+                android:layout_height="@dimen/icono_tarjeta"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_pacificid"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/azul_pacifico" />
+
+            <TextView
+                android:id="@+id/textoPacificId"
+                style="@style/Pacifico.TextoTarjeta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/pacificid"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/iconoPacificId" />
+
+            <TextView
+                android:id="@+id/textoTokenVirtual"
+                style="@style/Pacifico.TextoTarjeta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/token_virtual"
+                android:textSize="@dimen/texto_normal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textoPacificId" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

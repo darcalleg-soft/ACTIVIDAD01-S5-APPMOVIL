@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opciones de la barra de navegación inferior de la pantalla de inicio. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_inicio"
+        android:icon="@drawable/ic_inicio"
+        android:title="@string/menu_inicio" />
+    <item
+        android:id="@+id/menu_enviar"
+        android:icon="@drawable/ic_enviar"
+        android:title="@string/menu_enviar" />
+    <item
+        android:id="@+id/menu_pagar"
+        android:icon="@drawable/ic_pagar"
+        android:title="@string/menu_pagar" />
+    <item
+        android:id="@+id/menu_solicitar"
+        android:icon="@drawable/ic_billetera"
+        android:title="@string/menu_solicitar" />
+    <item
+        android:id="@+id/menu_perfil"
+        android:icon="@drawable/ic_usuario"
+        android:title="@string/menu_perfil" />
+</menu>

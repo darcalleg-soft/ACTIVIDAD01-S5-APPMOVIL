@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pantalla 4 · Inicio de la banca (después de iniciar sesión). Datos ficticios.
+    Referencia: Banca Móvil de Banco del Pacífico (uso académico).
+
+    Técnicas responsivas:
+      * NestedScrollView entre el borde superior y el menú inferior (bottom_toTopOf).
+      * Fondo azul que termina 40dp debajo de la tarjeta gracias a un Space ancla.
+      * Guidelines en porcentaje (4% / 96%) y anchos 0dp con layout_constraintWidth_max.
+      * Chains horizontales para "Últimos movimientos / Ver todos" y para los favoritos.
+      * layout_constrainedWidth + ellipsize: las descripciones largas no empujan el valor.
+      * BottomNavigationView anclado abajo con un menú en res/menu.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_gris"
+    tools:context=".InicioActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/desplazamiento"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/menuInferior"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaInicio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.04" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaFin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.96" />
+
+            <!-- ===================== CABECERA AZUL ===================== -->
+
+            <View
+                android:id="@+id/fondoAzul"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@color/azul_pacifico"
+                app:layout_constraintBottom_toBottomOf="@id/espacioAzul"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/textoFecha"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:text="@string/fecha_hoy"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texto_normal"
+                app:layout_constraintEnd_toStartOf="@id/botonQr"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/textoBuenasTardes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="sans-serif"
+                android:text="@string/buenas_tardes"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texto_titulo"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/botonQr"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/textoFecha" />
+
+            <ImageButton
+                android:id="@+id/botonQr"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_qr"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_qr"
+                app:layout_constraintBottom_toBottomOf="@id/textoBuenasTardes"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintTop_toTopOf="@id/textoFecha"
+                app:tint="@color/white" />
+
+            <!-- Tarjeta de la cuenta -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaCuenta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                app:cardBackgroundColor="@color/superficie"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="2dp"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/textoBuenasTardes"
+                app:layout_constraintWidth_max="@dimen/ancho_max_contenido"
+                app:strokeWidth="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:id="@+id/textoTipoCuenta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cuenta_ahorros"
+                        android:textColor="@color/texto"
+                        android:textSize="@dimen/texto_tarjeta"
+                        app:layout_constraintEnd_toStartOf="@id/iconoDolar"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/textoNumeroCuenta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/numero_cuenta"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="@dimen/texto_normal"
+                        app:layout_constraintEnd_toStartOf="@id/iconoDolar"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textoTipoCuenta" />
+
+                    <ImageView
+                        android:id="@+id/iconoDolar"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/fondo_circulo_suave"
+                        android:importantForAccessibility="no"
+                        android:padding="14dp"
+                        android:src="@drawable/ic_pagar"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/white" />
+
+                    <!-- Barrier: el saldo empieza debajo del elemento más bajo (texto o icono). -->
+                    <androidx.constraintlayout.widget.Barrier
+                        android:id="@+id/barreraCuenta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:barrierDirection="bottom"
+                        app:constraint_referenced_ids="textoNumeroCuenta,iconoDolar" />
+
+                    <TextView
+                        android:id="@+id/textoSaldoDisponible"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/saldo_disponible"
+                        android:textColor="@color/texto"
+                        android:textSize="@dimen/texto_normal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/barreraCuenta" />
+
+                    <TextView
+                        android:id="@+id/textoSaldo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/saldo_valor"
+                        android:textColor="@color/texto"
+                        android:textSize="@dimen/texto_saldo"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textoSaldoDisponible" />
+
+                    <TextView
+                        android:id="@+id/textoSaldoTotal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/saldo_total"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="@dimen/texto_normal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textoSaldo" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Ancla: el azul baja 40dp por debajo de la tarjeta en cualquier pantalla. -->
+            <Space
+                android:id="@+id/espacioAzul"
+                android:layout_width="1dp"
+                android:layout_height="40dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tarjetaCuenta" />
+
+            <!-- ===================== ÚLTIMOS MOVIMIENTOS ===================== -->
+
+            <TextView
+                android:id="@+id/textoMovimientos"
+                style="@style/Pacifico.Seccion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/ultimos_movimientos"
+                app:layout_constraintEnd_toStartOf="@id/enlaceVerTodos"
+                app:layout_constraintHorizontal_chainStyle="spread_inside"
+                app:layout_constraintStart_toStartOf="@id/tarjetaMovimientos"
+                app:layout_constraintTop_toBottomOf="@id/espacioAzul" />
+
+            <TextView
+                android:id="@+id/enlaceVerTodos"
+                style="@style/Pacifico.Enlace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ver_todos"
+                android:textSize="@dimen/texto_seccion"
+                app:layout_constraintBaseline_toBaselineOf="@id/textoMovimientos"
+                app:layout_constraintEnd_toEndOf="@id/tarjetaMovimientos"
+                app:layout_constraintStart_toEndOf="@id/textoMovimientos" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaMovimientos"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/superficie"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/textoMovimientos"
+                app:layout_constraintWidth_max="@dimen/ancho_max_contenido"
+                app:strokeColor="@color/borde"
+                app:strokeWidth="1dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp">
+
+                    <!-- Movimiento 1 -->
+                    <TextView
+                        android:id="@+id/mov1Descripcion"
+                        style="@style/Pacifico.MovDescripcion"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="12dp"
+                        android:text="@string/mov1_descripcion"
+                        app:layout_constraintEnd_toStartOf="@id/mov1Valor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/mov1Fecha"
+                        style="@style/Pacifico.MovFecha"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mov1_fecha"
+                        app:layout_constraintEnd_toEndOf="@id/mov1Descripcion"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/mov1Descripcion" />
+
+                    <TextView
+                        android:id="@+id/mov1Valor"
+                        style="@style/Pacifico.MovValor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mov1_valor"
+                        app:layout_constraintBaseline_toBaselineOf="@id/mov1Descripcion"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <View
+                        android:id="@+id/divisor1"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="20dp"
+                        android:background="@color/divisor"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/mov1Fecha" />
+
+                    <!-- Movimiento 2 -->
+                    <TextView
+                        android:id="@+id/mov2Descripcion"
+                        style="@style/Pacifico.MovDescripcion"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="12dp"
+                        android:text="@string/mov2_descripcion"
+                        app:layout_constraintEnd_toStartOf="@id/mov2Valor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/divisor1" />
+
+                    <TextView
+                        android:id="@+id/mov2Fecha"
+                        style="@style/Pacifico.MovFecha"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mov2_fecha"
+                        app:layout_constraintEnd_toEndOf="@id/mov2Descripcion"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/mov2Descripcion" />
+
+                    <TextView
+                        android:id="@+id/mov2Valor"
+                        style="@style/Pacifico.MovValor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mov2_valor"
+                        app:layout_constraintBaseline_toBaselineOf="@id/mov2Descripcion"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <View
+                        android:id="@+id/divisor2"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="20dp"
+                        android:background="@color/divisor"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/mov2Fecha" />
+
+                    <!-- Movimiento 3 -->
+                    <TextView
+                        android:id="@+id/mov3Descripcion"
+                        style="@style/Pacifico.MovDescripcion"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="12dp"
+                        android:text="@string/mov3_descripcion"
+                        app:layout_constraintEnd_toStartOf="@id/mov3Valor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/divisor2" />
+
+                    <TextView
+                        android:id="@+id/mov3Fecha"
+                        style="@style/Pacifico.MovFecha"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:text="@string/mov3_fecha"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@id/mov3Descripcion"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/mov3Descripcion" />
+
+                    <TextView
+                        android:id="@+id/mov3Valor"
+                        style="@style/Pacifico.MovValor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mov3_valor"
+                        app:layout_constraintBaseline_toBaselineOf="@id/mov3Descripcion"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===================== FAVORITOS ===================== -->
+
+            <TextView
+                android:id="@+id/textoFavoritos"
+                style="@style/Pacifico.Seccion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/enviar_favoritos"
+                app:layout_constraintEnd_toEndOf="@id/tarjetaMovimientos"
+                app:layout_constraintStart_toStartOf="@id/tarjetaMovimientos"
+                app:layout_constraintTop_toBottomOf="@id/tarjetaMovimientos" />
+
+            <HorizontalScrollView
+                android:id="@+id/listaFavoritos"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:clipToPadding="false"
+                android:paddingBottom="4dp"
+                android:scrollbars="none"
+                app:layout_constraintEnd_toEndOf="@id/tarjetaMovimientos"
+                app:layout_constraintStart_toStartOf="@id/tarjetaMovimientos"
+                app:layout_constraintTop_toBottomOf="@id/textoFavoritos">
+
+                <!-- Chain horizontal packed con bias 0: tarjetas alineadas a la izquierda. -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/favorito1"
+                        android:layout_width="@dimen/ancho_favorito"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/superficie"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="0dp"
+                        app:layout_constraintEnd_toStartOf="@id/favorito2"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:strokeColor="@color/borde"
+                        app:strokeWidth="1dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:id="@+id/fav1Icono"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cuenta"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:tint="@color/azul_suave" />
+
+                            <TextView
+                                android:id="@+id/fav1Nombre"
+                                style="@style/Pacifico.MovDescripcion"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="@string/fav1_nombre"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/fav1Icono" />
+
+                            <TextView
+                                android:id="@+id/fav1Cuenta"
+                                style="@style/Pacifico.MovFecha"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/fav1_cuenta"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/fav1Nombre" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/favorito2"
+                        android:layout_width="@dimen/ancho_favorito"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/superficie"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="0dp"
+                        app:layout_constraintEnd_toStartOf="@id/favorito3"
+                        app:layout_constraintStart_toEndOf="@id/favorito1"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:strokeColor="@color/borde"
+                        app:strokeWidth="1dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:id="@+id/fav2Icono"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cuenta"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:tint="@color/azul_suave" />
+
+                            <TextView
+                                android:id="@+id/fav2Nombre"
+                                style="@style/Pacifico.MovDescripcion"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="@string/fav2_nombre"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/fav2Icono" />
+
+                            <TextView
+                                android:id="@+id/fav2Cuenta"
+                                style="@style/Pacifico.MovFecha"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/fav2_cuenta"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/fav2Nombre" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/favorito3"
+                        android:layout_width="@dimen/ancho_favorito"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/superficie"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/favorito2"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:strokeColor="@color/borde"
+                        app:strokeWidth="1dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:id="@+id/fav3Icono"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cuenta"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:tint="@color/azul_suave" />
+
+                            <TextView
+                                android:id="@+id/fav3Nombre"
+                                style="@style/Pacifico.MovDescripcion"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="@string/fav3_nombre"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/fav3Icono" />
+
+                            <TextView
+                                android:id="@+id/fav3Cuenta"
+                                style="@style/Pacifico.MovFecha"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/fav3_cuenta"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/fav3Nombre" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </HorizontalScrollView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ===================== MENÚ INFERIOR ===================== -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/menuInferior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/superficie"
+        app:elevation="8dp"
+        app:itemActiveIndicatorStyle="@style/Pacifico.IndicadorMenu"
+        app:itemIconTint="@color/selector_menu"
+        app:itemTextColor="@color/selector_menu"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/menu_inferior" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

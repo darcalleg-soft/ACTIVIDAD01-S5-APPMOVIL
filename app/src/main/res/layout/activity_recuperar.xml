@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pantalla 3 · Cambia tu contraseña (recuperación de credenciales).
+    Referencia: Banca Móvil de Banco del Pacífico (uso académico).
+
+    Técnicas responsivas:
+      * Icono del candado con layout_constraintWidth_percent + dimensionRatio 1:1.
+      * Botón "Continuar" atado arriba al campo y abajo al borde, con
+        layout_constraintVertical_bias="1.0": en pantallas altas queda al fondo y en
+        pantallas pequeñas (o con teclado abierto) queda debajo del campo, sin superponerse.
+      * NestedScrollView + fillViewport para que el bias funcione dentro del desplazamiento.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".RecuperarActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/desplazamiento"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaInicio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.05" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guiaFin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.95" />
+
+            <ImageButton
+                android:id="@+id/botonAtras"
+                style="@style/Pacifico.BotonAtras"
+                android:contentDescription="@string/desc_atras"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/iconoCandado"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_candado"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/botonAtras"
+                app:layout_constraintWidth_max="@dimen/candado_max"
+                app:layout_constraintWidth_percent="0.22"
+                app:tint="@color/azul_pacifico" />
+
+            <TextView
+                android:id="@+id/textoTitulo"
+                style="@style/Pacifico.Titulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/cambia_contrasena"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/iconoCandado" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoCedula"
+                style="@style/Pacifico.Campo"
+                app:boxBackgroundColor="@android:color/transparent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="48dp"
+                android:hint="@string/hint_cedula"
+                app:counterEnabled="true"
+                app:counterMaxLength="13"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/textoTitulo"
+                app:layout_constraintWidth_max="@dimen/ancho_max_contenido">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/entradaCedula"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+                    android:imeOptions="actionDone"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="13"
+                    android:maxLines="1"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonContinuar"
+                style="@style/Pacifico.BotonPrincipal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/continuar"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/guiaFin"
+                app:layout_constraintStart_toStartOf="@id/guiaInicio"
+                app:layout_constraintTop_toBottomOf="@id/campoCedula"
+                app:layout_constraintVertical_bias="1.0"
+                app:layout_constraintWidth_max="@dimen/ancho_max_contenido" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

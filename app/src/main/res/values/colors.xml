@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Paleta inspirada en la identidad visual de Banco Pichincha (uso académico). -->
+<!-- Paleta tomada de la Banca Móvil de Banco del Pacífico (uso académico). -->
 <resources>
-    <color name="amarillo_pichincha">#FFDD00</color>
-    <color name="amarillo_oscuro">#F2C500</color>
-    <color name="azul_pichincha">#0F265C</color>
-    <color name="azul_medio">#1F4A9C</color>
-    <color name="azul_claro">#E8EEF9</color>
+    <color name="azul_pacifico">#2660B4</color>
+    <color name="azul_suave">#8FB0DC</color>
+    <color name="azul_enlace">#2C5FA8</color>
 
-    <color name="fondo">#F3F5F9</color>
+    <color name="fondo">#FDFDFD</color>
+    <color name="fondo_gris">#F0F1F4</color>
+    <color name="tarjeta_gris">#F4F5F8</color>
     <color name="superficie">#FFFFFF</color>
-    <color name="texto">#1B2235</color>
-    <color name="texto_secundario">#5A6478</color>
-    <color name="divisor">#E1E6EF</color>
+    <color name="borde">#DADDE3</color>
+    <color name="divisor">#E4E6EB</color>
+
+    <color name="texto">#1F1F1F</color>
+    <color name="texto_secundario">#5F6673</color>
+    <color name="texto_inactivo">#8A8F99</color>
+    <color name="rojo_debito">#C0392B</color>
 
     <color name="white">#FFFFFFFF</color>
 </resources>

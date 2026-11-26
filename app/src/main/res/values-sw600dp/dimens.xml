@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tablets y pantallas grandes (ancho mínimo 600dp). -->
 <resources>
-    <dimen name="margen_pantalla">48dp</dimen>
-    <dimen name="margen_tarjeta">32dp</dimen>
-    <dimen name="ancho_max_contenido">560dp</dimen>
-    <dimen name="logo_max">72dp</dimen>
-    <dimen name="solape_cabecera">72dp</dimen>
-    <dimen name="alto_boton">60dp</dimen>
-    <dimen name="icono_acceso">56dp</dimen>
+    <dimen name="ancho_max_contenido">600dp</dimen>
+    <dimen name="avatar_max">96dp</dimen>
+    <dimen name="candado_max">120dp</dimen>
+    <dimen name="ancho_max_tarjeta">288dp</dimen>
+    <dimen name="separacion_tarjetas">24dp</dimen>
+    <dimen name="alto_boton">64dp</dimen>
+    <dimen name="icono_tarjeta">36dp</dimen>
+    <dimen name="ancho_favorito">200dp</dimen>
 
-    <dimen name="texto_marca">24sp</dimen>
-    <dimen name="texto_saludo">34sp</dimen>
-    <dimen name="texto_subtitulo">18sp</dimen>
-    <dimen name="texto_titulo_form">22sp</dimen>
-    <dimen name="texto_normal">16sp</dimen>
-    <dimen name="texto_pequeno">14sp</dimen>
+    <dimen name="texto_titulo">40sp</dimen>
+    <dimen name="texto_subtitulo">20sp</dimen>
+    <dimen name="texto_tarjeta">20sp</dimen>
+    <dimen name="texto_boton">20sp</dimen>
+    <dimen name="texto_seccion">24sp</dimen>
+    <dimen name="texto_normal">17sp</dimen>
+    <dimen name="texto_pequeno">15sp</dimen>
+    <dimen name="texto_saldo">42sp</dimen>
 </resources>

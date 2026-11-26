@@ -16,6 +16,7 @@
     android:id="@+id/raiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:theme="@style/Theme.BancaPacifico"
     tools:context=".RecuperarActivity">
 
     <androidx.core.widget.NestedScrollView
@@ -97,7 +98,7 @@
                 app:layout_constraintEnd_toEndOf="@id/guiaFin"
                 app:layout_constraintStart_toStartOf="@id/guiaInicio"
                 app:layout_constraintTop_toBottomOf="@id/textoTitulo"
-                app:layout_constraintWidth_max="@dimen/ancho_max_contenido">
+                app:layout_constraintWidth_max="@dimen/ancho_max_formulario">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/entradaCedula"
@@ -124,7 +125,7 @@
                 app:layout_constraintStart_toStartOf="@id/guiaInicio"
                 app:layout_constraintTop_toBottomOf="@id/campoCedula"
                 app:layout_constraintVertical_bias="1.0"
-                app:layout_constraintWidth_max="@dimen/ancho_max_contenido" />
+                app:layout_constraintWidth_max="@dimen/ancho_max_formulario" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>

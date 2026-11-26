@@ -2,6 +2,7 @@
 <!-- Tablets y pantallas grandes (ancho mínimo 600dp). -->
 <resources>
     <dimen name="ancho_max_contenido">600dp</dimen>
+    <dimen name="ancho_max_formulario">480dp</dimen>
     <dimen name="avatar_max">96dp</dimen>
     <dimen name="candado_max">120dp</dimen>
     <dimen name="ancho_max_tarjeta">288dp</dimen>

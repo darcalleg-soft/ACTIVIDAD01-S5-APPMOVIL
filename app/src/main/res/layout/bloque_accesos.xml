@@ -9,6 +9,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:theme="@style/Theme.BancaPacifico"
     tools:showIn="@layout/activity_bienvenida">
 
     <com.google.android.material.card.MaterialCardView

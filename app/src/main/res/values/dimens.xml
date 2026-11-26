@@ -2,6 +2,7 @@
 <!-- Medidas para teléfonos. values-sw600dp/dimens.xml las amplía en tablets. -->
 <resources>
     <dimen name="ancho_max_contenido">520dp</dimen>
+    <dimen name="ancho_max_formulario">480dp</dimen>
     <dimen name="avatar_max">72dp</dimen>
     <dimen name="candado_max">96dp</dimen>
     <dimen name="ancho_max_tarjeta">260dp</dimen>
